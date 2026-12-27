@@ -4,32 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumi Studio</title>
+<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。リアルタイム勇者、ハイエナ365、まおうの庭、フダガミ、おとぎナイン。">
+<link rel="canonical" href="https://taneinozushi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sumi Studio">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Sumi Studio">
+<meta property="og:description" content="個人で作っているゲームスタジオです。5つのゲームを紹介しています。">
+<meta property="og:url" content="https://taneinozushi.github.io/">
+<meta property="og:image" content="https://taneinozushi.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sumi Studioの5つのゲームの絵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="potta.woff2" crossorigin>
 <style>
-body{margin:0;background:#f6efe0;color:#3a2a18;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
-main{max-width:640px;margin:0 auto;padding:40px 20px 60px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:19px;margin:36px 0 8px;border-bottom:1px solid #c9b48a;padding-bottom:4px}
-p{margin:6px 0}
-a{color:#7a4a12}
-.sub{color:#7a6a52;font-size:14px}
+@font-face{font-family:Potta;src:url(potta.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#17151c;--side:max(20px,calc((100vw - 1280px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:inherit}
+ul{list-style:none}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,.game h2{font-family:Potta,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400}
+.nb{display:inline-block}
+
+header{padding:26px var(--side) 24px}
+h1{font-size:clamp(38px,13.6vw,58px);line-height:1.1;white-space:nowrap}
+header p{margin-top:4px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px;max-width:420px}
+.faces a{display:block;border-radius:24%;overflow:hidden}
+.faces a:focus-visible{outline-color:var(--ink)}
+
+.game{background:var(--bg);color:var(--fg)}
+.text{padding:22px 20px 38px}
+.game h2{font-size:clamp(30px,8.6vw,36px);line-height:1.25}
+.catch{margin-top:8px;font-size:19px;line-height:1.55;font-weight:700}
+.body{margin-top:8px;max-width:32em}
+.out{margin-top:18px;font-size:19px;line-height:1.5;font-weight:700;color:var(--hi)}
+.sub{font-size:15px;line-height:1.7}
+.go{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:10px;background:var(--hi);color:var(--bg);font-size:19px;line-height:1.5;font-weight:700;text-decoration:none}
+.go+.sub{margin-top:8px}
+.more{display:inline-block;margin-top:6px;padding:8px 0;font-weight:700}
+#realtime-hero{--bg:#4d0f0c;--fg:#fff1d2;--hi:#f3c766}
+#hyena365{--bg:#10243f;--fg:#f4efe4;--hi:#ffc247}
+#maou-garden{--bg:#d3e6b4;--fg:#2c2154;--hi:#5a2a86}
+#fudagami{--bg:#f7c5a6;--fg:#3b1219;--hi:#a3142a}
+#otogi-nine{--bg:#251c63;--fg:#fdf1d6;--hi:#f8c95a}
+
+.help{padding:40px var(--side) 48px;display:grid;gap:28px}
+.help h3{font-size:19px;line-height:1.5;font-weight:700}
+.help a{display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+
+@media(min-width:760px){
+ header{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-block:36px}
+ h1{font-size:clamp(54px,6.4vw,84px)}
+ header>div{flex:none}
+ .faces{margin:0;flex:0 1 500px;gap:14px}
+ .game>div{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1280px;margin:0 auto}
+ .game:nth-of-type(even) .art{order:2}
+ .text{padding:32px clamp(32px,5vw,72px)}
+ .game h2{font-size:clamp(34px,3.7vw,48px)}
+ .catch{margin-top:12px;font-size:clamp(19px,1.75vw,23px)}
+ .body{margin-top:12px;font-size:17px}
+ .help{grid-template-columns:1fr 1fr;gap:48px;padding-block:56px}
+}
 </style>
 </head>
 <body>
+<header>
+ <div>
+  <h1>Sumi Studio</h1>
+  <p>個人で作っているゲームスタジオです。</p>
+ </div>
+ <nav class="faces" aria-label="ゲームの一覧">
+  <a href="#realtime-hero"><img src="img/face-realtime-hero.webp" width="216" height="216" alt="リアルタイム勇者"></a>
+  <a href="#hyena365"><img src="img/face-hyena365.webp" width="216" height="216" alt="ハイエナ365"></a>
+  <a href="#maou-garden"><img src="img/face-maou-garden.webp" width="216" height="216" alt="まおうの庭"></a>
+  <a href="#fudagami"><img src="img/face-fudagami.webp" width="216" height="216" alt="フダガミ"></a>
+  <a href="#otogi-nine"><img src="img/face-otogi-nine.webp" width="216" height="216" alt="おとぎナイン"></a>
+ </nav>
+</header>
 <main>
-<h1>Sumi Studio</h1>
-<p class="sub">個人で作っているゲームスタジオです。</p>
-
-<h2>リアルタイム勇者</h2>
-<p>現実の時間で進む、放置型のRPGです。勇者を冒険に送り出し、帰ってくるのを待ちながら、仲間や装備を育てます。</p>
-<p><a href="realtime-hero/">リアルタイム勇者 紹介ページ</a></p>
-
-<h2>サポート・お問い合わせ / Support</h2>
-<p>ご質問や不具合のご報告は、次のメールアドレスへお送りください。</p>
-<p>For questions or bug reports, please email us at:</p>
-<p><a href="mailto:sumistudio1221@gmail.com">sumistudio1221@gmail.com</a></p>
-
-<h2>プライバシーポリシー / Privacy Policy</h2>
-<p><a href="privacy.html">リアルタイム勇者 プライバシーポリシー</a></p>
+<section class="game" id="realtime-hero"><div>
+ <img class="art" src="img/realtime-hero.webp" width="1000" height="1000" alt="夕焼けの空に翼を広げる赤い竜と、題名「リアルタイム勇者」">
+ <div class="text">
+  <h2><span class="nb">リアルタイム</span><span class="nb">勇者</span></h2>
+  <p class="catch">現実の時間で進む、放置型のRPG</p>
+  <p class="body">勇者を冒険に送り出し、帰ってくるのを待ちながら、仲間や装備を育てます。アプリを閉じていても、冒険は進みます。</p>
+  <p class="out">App Storeで まもなく配信</p>
+  <a class="more" href="realtime-hero/">リアルタイム勇者 紹介ページ</a>
+ </div>
+</div></section>
+<section class="game" id="hyena365"><div>
+ <img class="art" src="img/hyena365.webp" width="1000" height="1000" loading="lazy" alt="雨の夜の街に立つ、赤いパーカーのハイエナと、題名「ハイエナ365」">
+ <div class="text">
+  <h2>ハイエナ365</h2>
+  <p class="catch"><span class="nb">借金1000万円を、</span><span class="nb">365日で返しきれるか</span></p>
+  <p class="body">毎月、どの店でどう打つかを選ぶだけ。約3分で結末が出る、パチスロのブラウザゲームです。店と機種は、すべて架空のものです。</p>
+  <a class="go" href="https://hyena365.pages.dev/">ブラウザで遊ぶ</a>
+  <p class="sub">アプリは不要です。スマホの縦画面で遊べます。</p>
+ </div>
+</div></section>
+<section class="game" id="maou-garden"><div>
+ <img class="art" src="img/maou-garden.webp" width="1000" height="1000" loading="lazy" alt="夕暮れの庭で大きなかぶを引きぬく魔王の娘リリと、題名「まおうの庭」">
+ <div class="text">
+  <h2>まおうの庭</h2>
+  <p class="catch"><span class="nb">魔王の娘の、</span><span class="nb">のんびり暮らし</span></p>
+  <p class="body">魔王の娘リリと、魔物の仲間が暮らす小さな庭。野菜をとって、料理して、好きなようにかざれます。朝も夜も季節も、本物の時間に合わせて変わります。</p>
+  <p class="out">App Storeで 近日公開予定</p>
+ </div>
+</div></section>
+<section class="game" id="fudagami"><div>
+ <img class="art" src="img/fudagami.webp" width="1000" height="1000" loading="lazy" alt="折り紙でできた狐と鳳凰と、題名「フダガミ」">
+ <div class="text">
+  <h2>フダガミ</h2>
+  <p class="catch"><span class="nb">折り紙のカミが、</span><span class="nb">カードから飛び出して戦う</span></p>
+  <p class="body">紙を「折る・重ねる・ちぎる」、1人用のカードバトル。相手の大提灯の灯を消せば勝ちです。物語や、夜市をめぐってデッキを育てる旅もあります。</p>
+  <p class="out">App Storeで 近日公開予定</p>
+ </div>
+</div></section>
+<section class="game" id="otogi-nine"><div>
+ <img class="art" src="img/otogi-nine.webp" width="1000" height="1000" loading="lazy" alt="夜の球場にならぶ、桃太郎や赤ずきんなど9人の人形と、題名「おとぎナイン」">
+ <div class="text">
+  <h2>おとぎナイン</h2>
+  <p class="catch"><span class="nb">おとぎ話の主人公で、</span><span class="nb">9人の打線を組む</span></p>
+  <p class="body">桃太郎、赤ずきん、かぐや姫、シンデレラ。おもちゃの盤で球を打ち返し、勝つたびに仲間やしかけを選んで進む、野球のローグライクです。</p>
+  <p class="out">App Storeで 近日公開予定</p>
+ </div>
+</div></section>
 </main>
+<footer class="help">
+ <section>
+  <h3>サポート・お問い合わせ / Support</h3>
+  <p>ご質問や不具合のご報告は、次のメールアドレスへお送りください。</p>
+  <p lang="en">For questions or bug reports, please email us at:</p>
+  <a href="mailto:sumistudio1221@gmail.com">sumistudio1221@gmail.com</a>
+ </section>
+ <section>
+  <h3>プライバシーポリシー / Privacy Policy</h3>
+  <a href="privacy.html">リアルタイム勇者 プライバシーポリシー</a>
+ </section>
+</footer>
 </body>
 </html>
