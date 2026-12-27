@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumi Studio</title>
-<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。iPhoneアプリのリアルタイム勇者、まおうの庭、フダガミ、おとぎナインと、ブラウザゲームのハイエナ365。">
+<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。ブラウザゲームのハイエナ365と、iPhoneアプリのリアルタイム勇者、まおうの庭、フダガミ、おとぎナイン。">
 <link rel="canonical" href="https://taneinozushi.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sumi Studio">
@@ -37,7 +37,7 @@ h1{font-size:clamp(38px,13.6vw,58px);line-height:1.1;white-space:nowrap}
 header p{margin-top:4px}
 .faces{--gap:10px;display:flex;gap:20px;margin-top:14px;max-width:440px}
 .faces div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px var(--gap);flex:4 4 calc(var(--gap)*3)}
-.faces div+div{grid-template-columns:1fr;flex:1 1 0}
+.faces div:first-child{grid-template-columns:1fr;flex:1 1 0}
 .faces p{grid-column:1/-1;margin:0;font-size:14px;line-height:1.6;white-space:nowrap}
 .faces a{display:block;border-radius:24%;overflow:hidden}
 .faces a:focus-visible{outline-color:var(--ink)}
@@ -87,22 +87,35 @@ header p{margin-top:4px}
   <p>個人で作っているゲームスタジオです。</p>
  </div>
  <nav class="faces" aria-label="ゲームの一覧">
+  <div><p>ブラウザ</p>
+  <a href="#hyena365"><img src="img/face-hyena365.webp" width="216" height="216" alt="ハイエナ365"></a>
+  </div>
   <div><p>iPhoneアプリ</p>
   <a href="#realtime-hero"><img src="img/face-realtime-hero.webp" width="216" height="216" alt="リアルタイム勇者"></a>
   <a href="#maou-garden"><img src="img/face-maou-garden.webp" width="216" height="216" alt="まおうの庭"></a>
   <a href="#fudagami"><img src="img/face-fudagami.webp" width="216" height="216" alt="フダガミ"></a>
   <a href="#otogi-nine"><img src="img/face-otogi-nine.webp" width="216" height="216" alt="おとぎナイン"></a>
   </div>
-  <div><p>ブラウザ</p>
-  <a href="#hyena365"><img src="img/face-hyena365.webp" width="216" height="216" alt="ハイエナ365"></a>
-  </div>
  </nav>
 </header>
 <main>
+<div class="kind" id="browser">
+<h2>ブラウザゲーム</h2>
+<section class="game" id="hyena365"><div>
+ <img class="art" src="img/hyena365.webp" width="1000" height="1000" alt="雨の夜の街に立つ、赤いパーカーのハイエナと、題名「ハイエナ365」">
+ <div class="text">
+  <h3>ハイエナ365</h3>
+  <p class="catch"><span class="nb">借金1000万円を、</span><span class="nb">365日で返しきれるか</span></p>
+  <p class="body">毎月、どの店でどう打つかを選ぶだけ。約3分で結末が出る、パチスロのブラウザゲームです。店と機種は、すべて架空のものです。</p>
+  <a class="go" href="https://hyena365.pages.dev/">ブラウザで遊ぶ</a>
+  <p class="sub">アプリは不要です。スマホの縦画面で遊べます。</p>
+ </div>
+</div></section>
+</div>
 <div class="kind" id="app">
 <h2>iPhoneアプリ</h2>
 <section class="game" id="realtime-hero"><div>
- <img class="art" src="img/realtime-hero.webp" width="1000" height="1000" alt="夕焼けの空に翼を広げる赤い竜と、題名「リアルタイム勇者」">
+ <img class="art" src="img/realtime-hero.webp" width="1000" height="1000" loading="lazy" alt="夕焼けの空に翼を広げる赤い竜と、題名「リアルタイム勇者」">
  <div class="text">
   <h3><span class="nb">リアルタイム</span><span class="nb">勇者</span></h3>
   <p class="catch">現実の時間で進む、放置型のRPG</p>
@@ -136,19 +149,6 @@ header p{margin-top:4px}
   <p class="catch"><span class="nb">おとぎ話の主人公で、</span><span class="nb">9人の打線を組む</span></p>
   <p class="body">桃太郎、赤ずきん、かぐや姫、シンデレラ。おもちゃの盤で球を打ち返し、勝つたびに仲間やしかけを選んで進む、野球のローグライクです。</p>
   <p class="out">App Storeで 近日公開予定</p>
- </div>
-</div></section>
-</div>
-<div class="kind" id="browser">
-<h2>ブラウザゲーム</h2>
-<section class="game" id="hyena365"><div>
- <img class="art" src="img/hyena365.webp" width="1000" height="1000" loading="lazy" alt="雨の夜の街に立つ、赤いパーカーのハイエナと、題名「ハイエナ365」">
- <div class="text">
-  <h3>ハイエナ365</h3>
-  <p class="catch"><span class="nb">借金1000万円を、</span><span class="nb">365日で返しきれるか</span></p>
-  <p class="body">毎月、どの店でどう打つかを選ぶだけ。約3分で結末が出る、パチスロのブラウザゲームです。店と機種は、すべて架空のものです。</p>
-  <a class="go" href="https://hyena365.pages.dev/">ブラウザで遊ぶ</a>
-  <p class="sub">アプリは不要です。スマホの縦画面で遊べます。</p>
  </div>
 </div></section>
 </div>
