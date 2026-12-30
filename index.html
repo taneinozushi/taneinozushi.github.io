@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumi Studio</title>
-<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。iPhoneアプリのリアルタイム勇者、まおうの庭、フダガミ、おとぎナインと、ブラウザゲームのハイエナ365。">
+<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。iPhoneアプリのリアルタイム勇者、まおうの庭、フダガミと、ブラウザゲームのハイエナ365、おとぎナイン。">
 <link rel="canonical" href="https://taneinozushi.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sumi Studio">
@@ -89,7 +89,7 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
 }
 @media(min-width:1160px){
  :root{--side:max(28px,calc((100vw - 1280px)/2 + 28px))}
- .js main{display:grid;grid-template-columns:360px 1fr;grid-template-rows:auto 1fr auto repeat(4,1fr);max-width:1280px;margin:0 auto}
+ .js main{display:grid;grid-template-columns:360px 1fr;grid-template-rows:auto repeat(2,1fr) auto repeat(3,1fr);max-width:1280px;margin:0 auto}
  .js .kind,.js .game{display:contents}
  .js .game h3{display:grid}
  .js .kind>h2{padding:6px 28px;font-size:18px}
@@ -105,6 +105,7 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
  .js .text{padding:28px}
  .js .name{display:block;font-size:38px;line-height:1.2}
  .js .out{display:block;font-size:18px;font-weight:700;color:var(--hi)}
+ .js #otogi-nine .out{order:2;font-size:14px}
 }
 </style>
 <script>document.documentElement.className='js'</script>
@@ -127,6 +128,20 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
   <p class="body">毎月、どの店でどう打つかを選ぶだけ。約3分で結末が出る、パチスロのブラウザゲームです。店と機種は、すべて架空のものです。</p>
   <a class="go" href="https://hyena365.pages.dev/">ブラウザで遊ぶ</a>
   <p class="sub">アプリは不要です。スマホの縦画面で遊べます。</p>
+ </div>
+ </div>
+</section>
+<section class="game" id="otogi-nine">
+ <h3><button class="head" type="button"><img class="face" src="img/face-otogi-nine.webp" width="216" height="216" alt=""><span class="label"><span class="title">おとぎナイン</span><span class="when">アプリ版は 近日公開予定</span></span><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h3>
+ <div class="panel">
+ <img class="art" src="img/otogi-nine.webp" width="1000" height="1000" loading="lazy" alt="夜の球場にならぶ、桃太郎や赤ずきんなど9人の人形と、題名「おとぎナイン」">
+ <div class="text">
+  <p class="name" aria-hidden="true">おとぎナイン</p>
+  <p class="catch"><span class="nb">おとぎ話の主人公で、</span><span class="nb">9人の打線を組む</span></p>
+  <p class="body">桃太郎、赤ずきん、かぐや姫、シンデレラ。おもちゃの盤で球を打ち返し、勝つたびに仲間やしかけを選んで進む、野球のローグライクです。</p>
+  <a class="go" href="https://otogi-nine.pages.dev/">ブラウザで遊ぶ</a>
+  <p class="sub">アプリは不要です。スマホの縦画面で遊べます。</p>
+  <p class="out">アプリ版は App Storeで 近日公開予定</p>
  </div>
  </div>
 </section>
@@ -166,18 +181,6 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
   <p class="name" aria-hidden="true">フダガミ</p>
   <p class="catch"><span class="nb">折り紙のカミが、</span><span class="nb">カードから飛び出して戦う</span></p>
   <p class="body">紙を「折る・重ねる・ちぎる」、1人用のカードバトル。相手の大提灯の灯を消せば勝ちです。物語や、夜市をめぐってデッキを育てる旅もあります。</p>
-  <p class="out">App Storeで 近日公開予定</p>
- </div>
- </div>
-</section>
-<section class="game" id="otogi-nine">
- <h3><button class="head" type="button"><img class="face" src="img/face-otogi-nine.webp" width="216" height="216" alt=""><span class="label"><span class="title">おとぎナイン</span><span class="when">App Storeで 近日公開予定</span></span><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h3>
- <div class="panel">
- <img class="art" src="img/otogi-nine.webp" width="1000" height="1000" loading="lazy" alt="夜の球場にならぶ、桃太郎や赤ずきんなど9人の人形と、題名「おとぎナイン」">
- <div class="text">
-  <p class="name" aria-hidden="true">おとぎナイン</p>
-  <p class="catch"><span class="nb">おとぎ話の主人公で、</span><span class="nb">9人の打線を組む</span></p>
-  <p class="body">桃太郎、赤ずきん、かぐや姫、シンデレラ。おもちゃの盤で球を打ち返し、勝つたびに仲間やしかけを選んで進む、野球のローグライクです。</p>
   <p class="out">App Storeで 近日公開予定</p>
  </div>
  </div>
