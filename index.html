@@ -48,6 +48,9 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
 
 .panel{display:grid;grid-template-columns:clamp(112px,38vw,150px) 1fr;gap:10px 14px;padding:4px var(--side) 16px}
 .js .game:not(.open) .panel{display:none}
+.js .game:not(.open) .head{background:#f4f2f6;color:var(--ink);box-shadow:inset 0 -1px #d8d4de}
+.js .game:not(.open) .when{color:#5d5867}
+@media(hover:hover){.js .game:not(.open) .head:hover{background:#e7e3ec}}
 .art{grid-row:1/3;width:100%;height:auto;border-radius:10px}
 .text{display:contents}
 .name,.out{display:none}
