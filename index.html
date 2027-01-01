@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumi Studio</title>
-<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。ブラウザゲームのハイエナ365、iPhoneアプリのリアルタイム勇者、ミニゲームのお年玉防衛戦と巨大五段クルーン。">
+<meta name="description" content="個人で作っているゲームスタジオ、Sumi Studioのゲーム紹介。ブラウザゲームのハイエナ365、お年玉防衛戦、巨大五段クルーンと、iPhoneアプリのリアルタイム勇者。">
 <link rel="canonical" href="https://taneinozushi.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sumi Studio">
@@ -88,7 +88,7 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
 }
 @media(min-width:1220px){
  :root{--side:max(28px,calc((100vw - 1280px)/2 + 28px))}
- .js main{display:grid;grid-template-columns:380px 1fr;grid-template-rows:auto 1fr auto 1fr auto 1fr 1fr;max-width:1280px;margin:0 auto}
+ .js main{display:grid;grid-template-columns:380px 1fr;grid-template-rows:auto 1fr 1fr 1fr auto 1fr;max-width:1280px;margin:0 auto}
  .js .kind,.js .game{display:contents}
  .js .game h3{display:grid}
  .js .kind>h2{padding:6px 28px;font-size:18px}
@@ -99,7 +99,7 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
  .js .when{font-size:14px}
  .js .mark{width:22px;height:22px;transform:rotate(-90deg)}
  .js .game:not(.open) .mark{visibility:hidden}
- .js .panel{grid-column:2;grid-row:1/8;grid-template-columns:minmax(0,480px) minmax(360px,1fr);gap:0;padding:0}
+ .js .panel{grid-column:2;grid-row:1/7;grid-template-columns:minmax(0,480px) minmax(360px,1fr);gap:0;padding:0}
  .js .art{align-self:stretch;height:100%;object-fit:cover;border-radius:0}
  .js .text{padding:28px}
  .js .name{display:block;font-size:38px;line-height:1.2}
@@ -124,28 +124,10 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
   <p class="name" aria-hidden="true">ハイエナ365</p>
   <p class="catch"><span class="nb">借金1000万円を、</span><span class="nb">365日で<span class="nb">返しきれるか</span></span></p>
   <a class="go" href="https://hyena365.pages.dev/">ブラウザで遊ぶ</a>
-  <p class="sub">アプリは不要です。スマホの縦画面で遊べます。</p>
+  <p class="sub"><span class="nb">アプリは不要です。</span><span class="nb">スマホの縦画面で遊べます。</span></p>
  </div>
  </div>
 </section>
-</div>
-<div class="kind" id="app">
-<h2>iPhoneアプリ</h2>
-<section class="game" id="realtime-hero">
- <h3><button class="head" type="button"><img class="face" src="img/face-realtime-hero.webp" width="216" height="216" alt=""><span class="label"><span class="title">リアルタイム勇者</span><span class="when">App Storeで まもなく配信</span></span><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h3>
- <div class="panel">
- <img class="art" src="img/realtime-hero.webp" width="1000" height="1000" loading="lazy" alt="夕焼けの空に翼を広げる赤い竜と、題名「リアルタイム勇者」">
- <div class="text">
-  <p class="name" aria-hidden="true">リアルタイム勇者</p>
-  <p class="catch"><span class="nb">現実の時間で進む、</span><span class="nb">放置型のRPG</span></p>
-  <p class="out">App Storeで まもなく配信</p>
-  <a class="more" href="realtime-hero/">リアルタイム勇者 紹介ページ</a>
- </div>
- </div>
-</section>
-</div>
-<div class="kind" id="mini">
-<h2>ミニゲーム</h2>
 <section class="game" id="otoshidama-boei">
  <h3><button class="head" type="button"><img class="face" src="img/face-otoshidama-boei.webp" width="216" height="216" alt=""><span class="label"><span class="title">お年玉防衛戦</span></span><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h3>
  <div class="panel">
@@ -167,6 +149,21 @@ h1{font-size:34px;line-height:1.15;white-space:nowrap}
   <p class="catch"><span class="nb">直径1mの鋼球が、</span><span class="nb">高さ88mから<span class="nb">転がり落ちる</span></span></p>
   <a class="go" href="kuruun/">ブラウザで遊ぶ</a>
   <p class="sub"><span class="nb">音が出ます。</span><span class="nb">アプリは不要です。</span></p>
+ </div>
+ </div>
+</section>
+</div>
+<div class="kind" id="app">
+<h2>iPhoneアプリ</h2>
+<section class="game" id="realtime-hero">
+ <h3><button class="head" type="button"><img class="face" src="img/face-realtime-hero.webp" width="216" height="216" alt=""><span class="label"><span class="title">リアルタイム勇者</span><span class="when">App Storeで まもなく配信</span></span><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h3>
+ <div class="panel">
+ <img class="art" src="img/realtime-hero.webp" width="1000" height="1000" loading="lazy" alt="夕焼けの空に翼を広げる赤い竜と、題名「リアルタイム勇者」">
+ <div class="text">
+  <p class="name" aria-hidden="true">リアルタイム勇者</p>
+  <p class="catch"><span class="nb">現実の時間で進む、</span><span class="nb">放置型のRPG</span></p>
+  <p class="out">App Storeで まもなく配信</p>
+  <a class="more" href="realtime-hero/">リアルタイム勇者 紹介ページ</a>
  </div>
  </div>
 </section>
