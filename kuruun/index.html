@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>巨大五段クルーン</title>
+<meta name="description" content="直径1mの鋼球が、高さ88mから五枚の皿を転がり落ちる、3Dのクルーン。ブラウザですぐ遊べます。">
+<link rel="canonical" href="https://taneinozushi.github.io/kuruun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sumi Studio">
+<meta property="og:title" content="巨大五段クルーン">
+<meta property="og:description" content="直径1mの鋼球が、高さ88mから転がり落ちる。">
+<meta property="og:url" content="https://taneinozushi.github.io/kuruun/">
+<meta property="og:image" content="https://taneinozushi.github.io/kuruun/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#34312f;color:#fff;overflow:hidden}
+body{font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;user-select:none;-webkit-user-select:none;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.d{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.05}
+#ui{position:absolute;inset:0;pointer-events:none;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-shadow:0 1px 10px #0009}
+#ui button{pointer-events:auto;font:inherit;color:inherit;border:0;background:none;text-shadow:inherit;cursor:pointer}
+#ui button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1{margin:0;font-size:clamp(32px,8.4vw,52px)}
+#head p{margin:8px 0 0;font-size:16px}
+#head{transition:opacity .6s}
+.run #head{opacity:0}
+#steps{position:absolute;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-58%);display:grid;gap:7px;list-style:none;margin:0;padding:0}
+#steps li{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#0006;color:#fffc;border:2px solid #fff5;transition:background .3s,color .3s,transform .3s,border-color .3s;text-shadow:none}
+#steps li.on{border-color:var(--c);transform:scale(1.22);color:#fff}
+#steps li.ok{background:var(--c);border-color:var(--c);color:#161210}
+#cap{text-shadow:0 2px 18px #000b,0 0 4px #0007;position:absolute;left:0;right:0;top:15%;text-align:center;opacity:0;transition:opacity .35s}
+#cap.show{opacity:1}
+#cap b{display:block;font-size:clamp(44px,13vw,104px)}
+#cap span{display:block;font-size:17px;margin-top:8px}
+#cap.pop b{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(1.9);opacity:0}}
+#dock{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:14px}
+#row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:100%;max-width:560px;padding:0 14px}
+#fire{min-height:72px;padding:0 24px;border-radius:99px;font-size:24px!important;color:#fff!important;background:linear-gradient(#ff7a5e,#d9210f 45%,#a50f05)!important;box-shadow:0 0 0 4px #f0bd4a,0 0 0 7px #7d5312,0 10px 26px #000a;white-space:nowrap;touch-action:manipulation}
+#fire:active{transform:translateY(3px) scale(.97)}
+#ui .side{min-height:60px;width:100%;max-width:128px;padding:0 6px;border-radius:22px;line-height:1.25;background:#000a!important;border:2px solid #fff8!important;font-size:16px!important;font-weight:700!important;white-space:nowrap;touch-action:manipulation}
+#auto{justify-self:end}#view{justify-self:start}#view span{display:block;font-size:14px;font-weight:500}#view b{display:block}
+#ui #auto[aria-pressed=true]{background:#fff!important;color:#1c1816!important;text-shadow:none!important}
+#rec{margin:0;font-size:14px;min-height:21px}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#34312f;transition:opacity .8s;text-align:center;padding:24px}
+#load i{display:block;width:min(240px,60vw);height:4px;background:#fff3;border-radius:9px;overflow:hidden}
+#load i::after{content:"";display:block;height:100%;width:var(--p,8%);background:#f0bd4a;transition:width .3s}
+#load.off{opacity:0;pointer-events:none}
+@media(min-width:760px){#steps{right:28px}#steps li{width:44px;height:44px;font-size:19px}}
+@media(orientation:portrait){#steps{top:max(18px,env(safe-area-inset-top));right:0;left:0;transform:none;display:flex;justify-content:center;gap:12px;opacity:0;transition:opacity .5s}.run #steps{opacity:1}#cap{top:max(76px,11%)}#cap b{font-size:clamp(36px,10vw,72px)}}
+@media(max-height:480px){#cap{top:6%}#cap b{font-size:44px}#steps{transform:translateY(-50%) scale(.8);transform-origin:right}#dock{gap:8px}#fire{min-height:56px;font-size:20px!important}#ui .side{min-height:50px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="五段クルーンの3D映像"></canvas>
+<div id="ui">
+  <div id="head"><h1 class="d">巨大五段クルーン</h1><p>直径1mの鋼球が、高さ88mから転がり落ちる</p></div>
+  <ol id="steps" class="d" aria-hidden="true"></ol>
+  <div id="cap" role="status"><b class="d"></b><span></span></div>
+  <div id="dock"><p id="rec"></p><div id="row"><button id="auto" class="side" aria-pressed="false">自動</button><button id="fire" class="d">弾を出す</button><button id="view" class="side"><span>カメラ</span><b>俯瞰</b></button></div></div>
+</div>
+<div id="load"><b class="d" style="font-size:32px">巨大五段クルーン</b><i></i><span id="msg">組み立て中</span></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
